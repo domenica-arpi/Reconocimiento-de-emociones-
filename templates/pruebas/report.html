@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reporte de pruebas</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;margin:24px}
+    pre{background:#f7f7f7;padding:16px;border-radius:6px;overflow:auto}
+    .evidence{margin-top:12px}
+    .evidence a{display:block;margin:4px 0}
+  </style>
+</head>
+<body>
+  <h1>Reporte inicial de pruebas</h1>
+
+  <h2>Reporte (raw)</h2>
+  <pre>{{ report }}</pre>
+
+  <h2>Evidencias guardadas</h2>
+  <div class="evidence">
+    {% if evidences %}
+      {% for e in evidences %}
+        <a href="{{ e.url }}" target="_blank">{{ e.name }}</a>
+      {% endfor %}
+    {% else %}
+      <p>No se encontraron archivos de evidencia.</p>
+    {% endif %}
+  </div>
+
+  <p><a href="/">Volver al inicio</a></p>
+</body>
+</html>

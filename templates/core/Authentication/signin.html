@@ -1,0 +1,37 @@
+
+{% extends "components/base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'Authentication/css/login.css' %}">
+
+<div class="login-wrapper">
+    <div class="login-box">
+        <div class="logo">
+            <h1>Detector de Emociones 🎭</h1>
+        </div>
+
+        <h2>Bienvenido/a</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Correo electrónico" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+
+            <button type="submit" class="btn-primary">Iniciar Sesión</button>
+
+            <div style="margin-top: 12px;">
+                <a href="{% url 'signup' %}" class="btn-outline" style="display:block; text-align:center; margin-bottom:8px;">Registrarse</a>
+            </div>
+
+            <div class="links">
+                <a href="{% url 'password_reset_custom' %}">¿Olvidaste tu contraseña?</a><br>
+            </div>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+        </form>
+        <p class="footer">Proyecto Detector de Emociones UNEMI 2025</p>
+    </div>
+</div>
+{% endblock %}
